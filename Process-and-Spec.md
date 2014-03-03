@@ -15,6 +15,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
     - `blockSplit` _`RegExp`_ - Splits code and docblocks into alternating chunks.
     - `blockParse` _`RegExp`_ - Matches the content of a DocBlock, where the first capturing group is the content without the start and end comment characters. Used for normalization.
     - `indent` _`RegExp`_ - Matches any leading characters that are valid as DocBlock indentation, such as whitespace or asterisks. Used for normalization.
+    - `namespaceSplit` - Splits namespace levels.
     - `tagSplit` _`RegExp`_ - Matches characters used to split description and tags from each other.
     - `tagParse` _`RegExp`_ - Matches the various parts of a tag where parts are captured in the following order:
       - 1: tag
@@ -22,8 +23,9 @@ Source code will be streamed into documentation, via [Transform Streams](http://
       - 3: name
       - 4: description
   - `directives` _`Object`_
-    - `tagOrder` _`Array.<String>`_ - Order in which tags should be sorted in the final output.
     - `namedTags` _`Array.<String>|RegExp`_ - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
+    - `namespaceTags` _`String`_ - Which tag should be used to generate navigation. Uses quoted-dot-notation (ex: `Foo.Bar."Baz Bat".Qux`).
+    - `tagOrder` _`Array.<String>`_ - Order in which tags should be sorted in the final output.
   - AST
     - Code
       - `type` _`String`_ - Always "Code".
