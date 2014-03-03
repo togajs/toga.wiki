@@ -23,9 +23,9 @@ Source code will be streamed into documentation, via [Transform Streams](http://
       - 3: name
       - 4: description
   - `directives` _`Object`_
-    - `namedTags` _`Array.<String>|RegExp`_ - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
-    - `namespaceTags` _`String`_ - Which tag should be used to generate navigation. Uses quoted-dot-notation (ex: `Foo.Bar."Baz Bat".Qux`).
-    - `tagOrder` _`Array.<String>`_ - Order in which tags should be sorted in the final output.
+    - `namedTags` _`Array.<String>|RegExp|Function`_ - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
+    - `namespaceTags` _`String|Function`_ - Which tags should be used to generate navigation trees.
+    - `tagSort` _`Array.<String>|Function`_ - Order in which tags should be sorted in the final output.
   - AST
     - Code
       - `type` _`String`_ - Always "Code".
