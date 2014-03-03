@@ -2,7 +2,7 @@
 
 Source code will be streamed into documentation, via [Transform Streams](http://nodejs.org/api/stream.html#stream_class_stream_transform), a la [gulp](http://gulpjs.com/).
 
-    Source -> Vinyl -> Tunic [-> Tunic...] -> Tailor -> Destination
+    Source -> Vinyl -> Tunic [-> Tunic...] -> Tailor [-> Tailor...] -> Destination
 
 # Spec
 
