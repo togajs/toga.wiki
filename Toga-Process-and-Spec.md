@@ -37,5 +37,5 @@ Source code will be streamed into documentation, via [Transform Streams](http://
       - type `String`
       - name `String`
       - description `String`
-- Tailor - Toga theme. Consumes Tunic ASTs and directives to produce final desired output.
+- Tailor - Toga theme. Consumes Tunic ASTs and directives to produce final desired output file or files.
 - Destination - Final documentation output file.
