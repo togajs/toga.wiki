@@ -10,7 +10,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 - Vinyl - Virtual file format.
   - https://github.com/wearefractal/vinyl
 - Tunic - DocBlock parser.
-  - `extension` _`RegExp`_
+  - `extension` _`RegExp`_ - Matches the file extension or extensions which are handled by this parser.
   - `grammar` _`Object.<String,RegExp>`_
     - `blockSplit` _`RegExp`_ - Splits code and docblocks into alternating chunks.
     - `blockParse` _`RegExp`_ - Matches the content of a DocBlock, where the first capturing group is the content without the start and end comment characters. Used for normalization.
