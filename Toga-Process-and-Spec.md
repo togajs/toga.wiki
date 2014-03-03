@@ -1,6 +1,8 @@
 # Process
 
-Source -> Vinyl -> Tunic -> Tailor -> Destination
+Source code will be streamed into documentation, via [Transform Streams](http://nodejs.org/api/stream.html#stream_class_stream_transform), a la [gulp](http://gulpjs.com/).
+
+    Source -> Vinyl -> Tunic [-> Tunic...] -> Tailor -> Destination
 
 # Spec
 
@@ -36,4 +38,4 @@ Source -> Vinyl -> Tunic -> Tailor -> Destination
       - name `String`
       - description `String`
 - Tailor - Toga theme. Consumes Tunic ASTs and directives to produce final desired output.
-- Destination
+- Destination - Final documentation output file.
