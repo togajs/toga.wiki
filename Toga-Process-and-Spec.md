@@ -1,4 +1,8 @@
+# Process
+
 Source -> Vinyl -> Tunic -> Tailor -> Destination
+
+# Spec
 
 - Source - The original source file.
 - Vinyl - Virtual file format.
