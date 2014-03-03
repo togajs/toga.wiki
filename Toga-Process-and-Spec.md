@@ -1,21 +1,23 @@
 Source -> Vinyl -> Tunic -> Tailor -> Destination
 
-- Source
-- Vinyl
+- Source - The original source file.
+- Vinyl - Virtual file format.
   - https://github.com/wearefractal/vinyl
-- Tunic
+- Tunic - DocBlock parser.
   - extension `RegExp`
   - grammar `Object.<String,RegExp>`
     - blockSplit `RegExp` - Splits code and docblocks into alternating chunks.
     - blockParse `RegExp` - Matches the content of a DocBlock, where the first capturing group is the content without the start and end comment characters. Used for normalization.
     - indent `RegExp` - Matches any leading characters that are valid as DocBlock indentation, such as whitespace or asterisks. Used for normalization.
     - tagSplit `RegExp` - Matches characters used to split description and tags from each other.
-    - tagParse `RegExp` - Matches the various parts of a tag where sections are captured in the following order:
+    - tagParse `RegExp` - Matches the various parts of a tag where parts are captured in the following order:
       - 1: tag
       - 2: type
       - 3: name
       - 4: description
-    - named `RegExp` - Matches the names of named-tags. If a tag name is not matched by this pattern, its name string will be prepended to the description and set to `undefined`.
+  - directives
+    - tagOrder `Array.<String>` - Order in which tags should be sorted in the final output.
+    - namedTags `Array.<String>|RegExp` - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
   - AST
     - Code
       - type `String` - Always "Code".
@@ -29,5 +31,5 @@ Source -> Vinyl -> Tunic -> Tailor -> Destination
       - type `String`
       - name `String`
       - description `String`
-- Tailor
+- Tailor - Toga theme. Consumes Tunic ASTs and directives to produce final desired output.
 - Destination
