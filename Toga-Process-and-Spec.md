@@ -10,32 +10,32 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 - Vinyl - Virtual file format.
   - https://github.com/wearefractal/vinyl
 - Tunic - DocBlock parser.
-  - extension `RegExp`
-  - grammar `Object.<String,RegExp>`
-    - blockSplit `RegExp` - Splits code and docblocks into alternating chunks.
-    - blockParse `RegExp` - Matches the content of a DocBlock, where the first capturing group is the content without the start and end comment characters. Used for normalization.
-    - indent `RegExp` - Matches any leading characters that are valid as DocBlock indentation, such as whitespace or asterisks. Used for normalization.
-    - tagSplit `RegExp` - Matches characters used to split description and tags from each other.
-    - tagParse `RegExp` - Matches the various parts of a tag where parts are captured in the following order:
+  - `extension` _`RegExp`_
+  - `grammar` _`Object.<String,RegExp>`_
+    - `blockSplit` _`RegExp`_ - Splits code and docblocks into alternating chunks.
+    - `blockParse` _`RegExp`_ - Matches the content of a DocBlock, where the first capturing group is the content without the start and end comment characters. Used for normalization.
+    - `indent` _`RegExp`_ - Matches any leading characters that are valid as DocBlock indentation, such as whitespace or asterisks. Used for normalization.
+    - `tagSplit` _`RegExp`_ - Matches characters used to split description and tags from each other.
+    - `tagParse` _`RegExp`_ - Matches the various parts of a tag where parts are captured in the following order:
       - 1: tag
       - 2: type
       - 3: name
       - 4: description
-  - directives
-    - tagOrder `Array.<String>` - Order in which tags should be sorted in the final output.
-    - namedTags `Array.<String>|RegExp` - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
+  - `directives` _`Object`_
+    - `tagOrder` _`Array.<String>`_ - Order in which tags should be sorted in the final output.
+    - `namedTags` _`Array.<String>|RegExp`_ - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
   - AST
     - Code
-      - type `String` - Always "Code".
-      - body `String`
+      - `type` _`String`_ - Always "Code".
+      - `body` _`String`_
     - DocBlock
-      - type `String` - Always "DocBlock".
-      - description `String`
-      - tags `Array.<Tag>`
+      - `type` _`String`_ - Always "DocBlock".
+      - `description` _`String`_
+      - `tags` _`Array.<Tag>`_
     - Tag
-      - tag `String` 
-      - type `String`
-      - name `String`
-      - description `String`
+      - `tag` _`String`_
+      - `type` _`String`_
+      - `name` _`String`_
+      - `description` _`String`_
 - Tailor - Toga theme. Consumes Tunic ASTs and directives to produce final desired output file or files.
 - Destination - Final documentation output file.
