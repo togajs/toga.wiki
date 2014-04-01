@@ -41,3 +41,56 @@ Source code will be streamed into documentation, via [Transform Streams](http://
       - `description` _`String`_
 - Tailor - Toga theme. Consumes Tunic ASTs and directives to produce final desired output file or files.
 - Destination - Final documentation output file.
+
+# Interface
+
+## Option 1 (Karma-like)
+
+```js
+    var toga = require('toga');
+    var pura = require('tailor-pura');
+
+    gulp.src('./lib/**/*.*')
+        .pipe(toga({
+            togafile: 'togafile.js',
+            tunics: ['js', 'css', 'php'],
+            tailors: ['markdown', pura({ ... })],
+            js: { ... }
+        })
+        .pipe(gulp.dest('./docs'));
+```
+
+## Option 2 (Streaming)
+
+```js
+    var js = require('tunic-js');
+    var css = require('tunic-css');
+    var php = require('tunic-php');
+    var markdown = require('tailor-markdown');
+    var pura = require('tailor-pura');
+
+    gulp.src('./lib/**/*.*')
+        .pipe(js({ ... }))
+        .pipe(css())
+        .pipe(php())
+        .pipe(markdown())
+        .pipe(pura({ ... }))
+        .pipe(gulp.dest('./docs'));
+```
+
+## Option 3 (Rework-like)
+
+```js
+    var toga = require('tunic-js');
+    var pura = require('tailor-pura');
+    var documenter = toga()
+        .use('tunic-js', { ... })
+        .use('tunic-css')
+        .use('tunic-php')
+        .use('tailor-markdown')
+        .use(pura({ ... }));
+
+    gulp.src('./lib/**/*.*')
+        .pipe(documenter)
+        .pipe(gulp.dest('./docs'));
+```
