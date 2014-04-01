@@ -115,8 +115,8 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 ### Option 3 (Rework-like)
 
 ```js
-    --- preconfig
-    var toga = require('toga-js-tunic');
+    --- direct
+    var toga = require('toga');
     var pura = require('toga-pura-tailor');
 
     var documenter = toga({ ... })
@@ -130,8 +130,8 @@ Source code will be streamed into documentation, via [Transform Streams](http://
         .pipe(documenter)
         .pipe(gulp.dest('./docs'));
 
-    --- inline
-    var toga = require('toga-js-tunic');
+    --- plugin
+    var toga = require('gulp-toga');
     var pura = require('toga-pura-tailor');
 
     gulp.src('./lib/**/*.*')
