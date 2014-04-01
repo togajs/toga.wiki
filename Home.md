@@ -140,7 +140,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
             'tunic-css',
             'tunic-php',
             ['tailor-markdown', { ... }],
-            pura({}),
+            pura({ ... }),
             { ... }
         ))
         .pipe(gulp.dest('./docs'));
