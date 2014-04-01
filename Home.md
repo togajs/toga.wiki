@@ -44,30 +44,64 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 
 # Interface
 
-## Option 1 (Karma-like)
+## CLI
+
+    toga
+
+        -c, --config <file>     Alternate path to configuration. [Default: togafile.js]
+        -h, --help              Display this help message.    
+        -v, --verbose           Log actions as they happen.
+        -V, --version           Display version number.
+
+    toga init [file]
+
+        [file]               Optional file name. [Default: togafile.js]
+
+## API
+
+### Option 1 (Karma-like)
 
 ```js
-    var toga = require('toga');
-    var pura = require('tailor-pura');
+    --- togafile
+    module.exports = function(toga) {
+        var pura = require('toga-pura-tailor');
 
-    gulp.src('./lib/**/*.*')
-        .pipe(toga({
+        toga.set({
             togafile: 'togafile.js',
             tunics: ['js', 'css', 'php'],
             tailors: ['markdown', pura({ ... })],
             js: { ... }
-        })
+        });
+    };
+
+    --- gulp
+    var gulp = require('gulp');
+    var toga = require('toga');
+
+    gulp.src('./lib/**/*.*')
+        .pipe(toga({ ... })
         .pipe(gulp.dest('./docs'));
+
+    --- grunt
+    grunt.initConfig({
+        toga: {
+            options: { ... },
+            lib: {
+                src: ['./lib/**/*.*']
+                dest: './docs'
+            }
+        }
+    });
 ```
 
-## Option 2 (Streaming)
+### Option 2 (Streaming)
 
 ```js
-    var js = require('tunic-js');
-    var css = require('tunic-css');
-    var php = require('tunic-php');
-    var markdown = require('tailor-markdown');
-    var pura = require('tailor-pura');
+    var js = require('toga-js-tunic');
+    var css = require('toga-css-tunic');
+    var php = require('toga-php-tunic');
+    var markdown = require('toga-markdown-tailor');
+    var pura = require('toga-pura-tailor');
 
     gulp.src('./lib/**/*.*')
         .pipe(js({ ... }))
@@ -78,11 +112,12 @@ Source code will be streamed into documentation, via [Transform Streams](http://
         .pipe(gulp.dest('./docs'));
 ```
 
-## Option 3 (Rework-like)
+### Option 3 (Rework-like)
 
 ```js
-    var toga = require('tunic-js');
-    var pura = require('tailor-pura');
+    var toga = require('toga-js-tunic');
+    var pura = require('toga-pura-tailor');
+
     var documenter = toga()
         .use('tunic-js', { ... })
         .use('tunic-css')
