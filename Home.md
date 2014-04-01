@@ -119,7 +119,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
     var toga = require('toga-js-tunic');
     var pura = require('toga-pura-tailor');
 
-    var documenter = toga()
+    var documenter = toga({ ... })
         .use('tunic-js')
         .use('tunic-css')
         .use('tunic-php')
@@ -127,12 +127,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
         .use(pura({ ... }));
 
     gulp.src('./lib/**/*.*')
-        .pipe(toga(
-            'tunic-js',
-            'tunic-css',
-            'tunic-php',
-            ['tailor-markdown', { ... }]
-        ))
+        .pipe(documenter)
         .pipe(gulp.dest('./docs'));
 
     --- inline
