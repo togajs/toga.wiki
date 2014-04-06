@@ -145,3 +145,31 @@ Source code will be streamed into documentation, via [Transform Streams](http://
         ))
         .pipe(gulp.dest('./docs'));
 ```
+
+# Flow
+
+- File -> Parser -> AST
+  - Parses source files and generates file-specific ASTs
+  - Stores type-specific information about parsed files and provides data on flush
+- AST -> Compiler -> AST
+  - Visits AST nodes and compiles certain values to new values
+- AST -> Generator -> File
+  - Consumes file-specific ASTs and generates themed documentation files.
+  - Consumes parser-specific data and provides to theme as JSON
+
+- toga-parser-js
+  - parses jsdoc blocks and generates AST
+  - parser data includes navigation tree
+- toga-parser-css
+  - parses cssdoc blocks and generates AST
+  - parser data includes navigation tree and paths of css files to include in demo box
+- toga-parser-markdown
+  - parses front-matter
+  - parser data includes navigation tree
+- toga-formatter-google-annotations
+  - visits `type` nodes and formats them
+- toga-formatter-markdown
+- toga-compiler-pura
+  - consumes ASTs and generates documentation files for source files
+  - consumes parser data and generates searchable data.json
+
