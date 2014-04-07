@@ -72,9 +72,9 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
   - parses jsdoc blocks and generates AST
   - generates manifest
 - toga-formatter-google-annotations
-  - visits AST `Comment.tags.type` and formats values
+  - visits `Comment.tags.type` and formats values
 - toga-formatter-markdown
-  - visits AST `Comment.description` and `Comment.tags.description` and formats values
+  - visits `Comment.description` and `Comment.tags.description` and formats values
 - toga-compiler-pura
   - consumes ASTs and generates documentation files for source files
   - consumes manifests and generates navigation trees and searchable json indexes
