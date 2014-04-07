@@ -23,10 +23,16 @@ Source code for an entire project will be streamed into documentation, via [Tran
 
 #### Example
 
-```
+```js
 var toga = require('toga');
+var files = [
+    './src/docs/**/*.md',
+    './src/assets/**/*.css',
+    './src/assets/**/*.js'
+];
 
-toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js'])
+// Gulp-like
+toga.src(files)
     .pipe(toga.parser('markdown')),
     .pipe(toga.parser('handlebars')),
     .pipe(toga.parser('css')),
@@ -36,6 +42,18 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
     .pipe(toga.formatter('markdown')),
     .pipe(toga.compiler('pura', { ... }))
     .pipe(toga.dest('./web/docs'));
+
+// Fluent
+toga.src(files)
+    .parse('markdown')
+    .parse('handlebars')
+    .parse('css')
+    .parse('js'),
+    .parse('perl'),
+    .format('google-annotations')
+    .format('markdown')
+    .compile('pura', { ... })
+    .dest('./web/docs');
 ```
 
 ### CLI
