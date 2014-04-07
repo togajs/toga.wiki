@@ -6,13 +6,28 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 
 ## API
 
-     var toga = require('toga');
+     var toga = require('toga'); // load toga
 
-     toga.src(files) - Just `require('vinyl-fs').src`.
-     toga.dest(directory) - Just `require('vinyl-fs').dest`.
-     toga.parser(name [, options])
-     toga.formatter(name [, options]) 
-     toga.compiler(name [, options])
+     toga.src(files)                   // Just `require('vinyl-fs').src`.
+     toga.dest(directory)              // Just `require('vinyl-fs').dest`.
+     toga.parser(name [, options])     // Loads parser `name` and calls with `options`
+     toga.formatter(name [, options])  // Loads formatter `name` and calls with `options`
+     toga.compiler(name [, options])   // Loads compiler `name` and calls with `options`
+
+### Example
+
+```
+var toga = require('toga');
+
+toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js'])
+    .pipe(toga.parser('markdown')),
+    .pipe(toga.parser('css')),
+    .pipe(toga.parser('js')),
+    .pipe(toga.formatter('google-annotations')),
+    .pipe(toga.formatter('markdown')),
+    .pipe(toga.compiler('pura', { ... }))
+    .pipe(toga.dest('./web/docs'));
+```
 
 ## CLI
 
@@ -56,19 +71,6 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 - toga-compiler-pura
   - consumes ASTs and generates documentation files for source files
   - consumes manifests and generates navigation trees and searchable json indexes
-
-```
-var toga = require('toga');
-
-toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js'])
-    .pipe(toga.parser('markdown')),
-    .pipe(toga.parser('css')),
-    .pipe(toga.parser('js')),
-    .pipe(toga.formatter('google-annotations')),
-    .pipe(toga.formatter('markdown')),
-    .pipe(toga.compiler('pura', { ... }))
-    .pipe(toga.dest('./web/docs'));
-```
 
 # Parser
 
