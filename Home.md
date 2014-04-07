@@ -91,10 +91,11 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
 - AST
   - Root
     - `type` _`String`_ - Always "Tunic".
+    - `blocks` _`Array.<Code|Comment>`_
   - Code
     - `type` _`String`_ - Always "Code".
     - `body` _`String`_
-  - DocBlock
+  - Comment
     - `type` _`String`_ - Always "DocBlock".
     - `description` _`String`_
     - `tags` _`Array.<Tag>`_
