@@ -10,6 +10,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
 
      toga.src(files)                   // Just `require('vinyl-fs').src`.
      toga.dest(directory)              // Just `require('vinyl-fs').dest`.
+
      toga.parser(name [, options])     // Loads parser `name` and calls with `options`
      toga.formatter(name [, options])  // Loads formatter `name` and calls with `options`
      toga.compiler(name [, options])   // Loads compiler `name` and calls with `options`
