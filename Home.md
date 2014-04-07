@@ -2,7 +2,7 @@
 
 ## Process
 
-Source code will be streamed into documentation, via [Transform Streams](http://nodejs.org/api/stream.html#stream_class_stream_transform), a la [gulp](http://gulpjs.com/).
+Source code for an entire project will be streamed into documentation, via [Transform Streams](http://nodejs.org/api/stream.html#stream_class_stream_transform), a la [gulp](http://gulpjs.com/). One place for all project documentation including user guides, developer guides, styleguides, and api documentation for both front and back-end technologies.
 
 ## Interface
 
