@@ -1,10 +1,12 @@
-# Process
+# Toga
+
+## Process
 
 Source code will be streamed into documentation, via [Transform Streams](http://nodejs.org/api/stream.html#stream_class_stream_transform), a la [gulp](http://gulpjs.com/).
 
-# Interface
+## Interface
 
-## API
+### API
 
      var toga = require('toga'); // load toga
 
@@ -15,7 +17,7 @@ Source code will be streamed into documentation, via [Transform Streams](http://
      toga.formatter(name [, options])  // Loads formatter `name` and calls with `options`
      toga.compiler(name [, options])   // Loads compiler `name` and calls with `options`
 
-### Example
+#### Example
 
 ```
 var toga = require('toga');
@@ -30,7 +32,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
     .pipe(toga.dest('./web/docs'));
 ```
 
-## CLI
+### CLI
 
     toga
 
@@ -43,7 +45,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
 
         [file]                Optional file name. [Default: togafile.js]
 
-# Flow
+## Flow
 
 - File -> Parser -> AST
   - Parses source files and generates file-specific ASTs
@@ -54,7 +56,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
   - Consumes file-specific ASTs and generates themed documentation files.
   - Consumes parser-specific data and provides to theme as JSON
 
-## Example
+## Plugins
 
 - toga-parser-markdown
   - parses front-matter, a la [Jekyll](http://jekyllrb.com/docs/frontmatter/)
@@ -73,9 +75,9 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
   - consumes ASTs and generates documentation files for source files
   - consumes manifests and generates navigation trees and searchable json indexes
 
-# Parser
+# Tunic
 
-- Tunic
+- Options
   - `extension` _`RegExp`_ - Matches the file extension or extensions which are handled by this parser.
   - `blockIndents` _`RegExp`_ - Matches any leading characters that are valid as DocBlock indentation, such as whitespace or asterisks. Used for normalization.
   - `blockParse` _`RegExp`_ - Matches the content of a DocBlock, where the first capturing group is the content without the start and end comment characters. Used for normalization.
@@ -90,7 +92,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
   - `namespaceSplit` _`RexExp`_ - Splits namespaces.
   - `namespaceTags` _`Object.<String,RegExp>`_ - Which tags should be used to generate navigation trees, and how to split them (eg. `/\b\.\b/` for `.`, or `/\b::\b/` for `::`). The word boundaries (`\b`) are important as it allows splitters to be escaped.
 
-## Spec
+## Specs
 
 - AST
   - Root
