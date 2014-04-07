@@ -34,14 +34,14 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
 
     toga
 
-        -c, --config <file>     Alternate path to configuration. [Default: togafile.js]
-        -h, --help              Display this help message.    
-        -v, --verbose           Log actions as they happen.
-        -V, --version           Display version number.
+        -c, --config <file>   Alternate path to configuration. [Default: togafile.js]
+        -h, --help            Display this help message.    
+        -v, --verbose         Log actions as they happen.
+        -V, --version         Display version number.
 
     toga init [file]
 
-        [file]               Optional file name. [Default: togafile.js]
+        [file]                Optional file name. [Default: togafile.js]
 
 # Flow
 
@@ -57,7 +57,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
 ## Example
 
 - toga-parser-markdown
-  - parses front-matter
+  - parses front-matter, a la [Jekyll](http://jekyllrb.com/docs/frontmatter/)
   - generates manifest
 - toga-parser-css
   - parses cssdoc blocks and generates AST
