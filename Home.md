@@ -96,7 +96,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
     - `type` _`String`_ - Always "Code".
     - `body` _`String`_
   - Comment
-    - `type` _`String`_ - Always "DocBlock".
+    - `type` _`String`_ - Always "Comment".
     - `description` _`String`_
     - `tags` _`Array.<Tag>`_
   - Tag
