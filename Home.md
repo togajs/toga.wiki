@@ -50,9 +50,9 @@ Source code will be streamed into documentation, via [Transform Streams](http://
   - parses jsdoc blocks and generates AST
   - generates manifest
 - toga-formatter-google-annotations
-  - visits AST object `type` keys and formats values
+  - visits AST `Comment.tags.type` and formats values
 - toga-formatter-markdown
-  - visits AST object `description` keys and compiles values
+  - visits AST `Comment.description` and `Comment.tags.description` and formats values
 - toga-compiler-pura
   - consumes ASTs and generates documentation files for source files
   - consumes manifests and generates navigation trees and searchable json indexes
@@ -84,8 +84,8 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
     - 4: `description`
   - `tagSplit` _`RegExp`_ - Matches characters used to split description and tags from each other.
   - `namedTags` _`Array.<String>`_ - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
-  - `namespaceSplit` _`RexExp`_ - Splits namespaces. (eg. `/\b\.\b/` for `.`, or `/\b::\b/` for `::`)
-  - `namespaceTags` _`Array.<String>`_ - Which tags should be used to generate navigation trees.
+  - `namespaceSplit` _`RexExp`_ - Splits namespaces.
+  - `namespaceTags` _`Object.<String,RegExp>`_ - Which tags should be used to generate navigation trees, and how to split them (eg. `/\b\.\b/` for `.`, or `/\b::\b/` for `::`). The word boundaries (`\b`) are important as it allows splitters to be escaped.
 
 ## Spec
 
