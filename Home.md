@@ -84,6 +84,7 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
     - 4: `description`
   - `tagSplit` _`RegExp`_ - Matches characters used to split description and tags from each other.
   - `namedTags` _`Array.<String>`_ - Which tags should be considered "named" tags. Non-named tags will have their name prepended to the description and set to `undefined`.
+  - `namespaceSplit` _`RexExp`_ - Splits namespaces. (eg. `/\b\.\b/` for `.`, or `/\b::\b/` for `::`)
   - `namespaceTags` _`Array.<String>`_ - Which tags should be used to generate navigation trees.
 
 ## Spec
@@ -106,11 +107,8 @@ toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js']
     - `description` _`String`_
 - Manifest
   - Root
-    - `id` _`String`_
     - `title` _`String`_
-    - `index` _`String`_
     - `tree` _`Array.<File>`_
   - File
-    - `id` _`String`_
     - `title` _`String`_
     - `path` _`String`_
