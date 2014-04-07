@@ -28,8 +28,10 @@ var toga = require('toga');
 
 toga.src(['./src/docs/**/*.md', './src/assets/**/*.css', './src/assets/**/*.js'])
     .pipe(toga.parser('markdown')),
+    .pipe(toga.parser('handlebars')),
     .pipe(toga.parser('css')),
     .pipe(toga.parser('js')),
+    .pipe(toga.parser('perl')),
     .pipe(toga.formatter('google-annotations')),
     .pipe(toga.formatter('markdown')),
     .pipe(toga.compiler('pura', { ... }))
