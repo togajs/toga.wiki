@@ -39,7 +39,7 @@ var files = {
     dest: './web/docs'
 };
 
-// Pipes (clear)
+// Pipes (clear, verbose)
 toga.src(files.src)
     .pipe(toga.parser('markdown')),
     .pipe(toga.parser('handlebars')),
@@ -51,7 +51,7 @@ toga.src(files.src)
     .pipe(toga.compiler('pura', { ... }))
     .pipe(toga.dest(files.dest));
 
-// Fluent (convenient)
+// Fluent (less clear, convenient)
 toga.read(files.src)
     .parse('markdown')
     .parse('handlebars')
@@ -63,7 +63,7 @@ toga.read(files.src)
     .compile('pura', { ... })
     .write(files.dest);
 
-// Config (magical)
+// Config (magical, terse)
 toga({
     src: files.src,
     dest: files.dest,
