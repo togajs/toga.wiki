@@ -12,27 +12,35 @@ Source code for an entire project will be streamed into documentation, via [Tran
 
 ### API
 
-     var toga = require('toga');       // Loads toga.
+```js
+var toga = require('toga');       // Loads toga.
 
-     toga.src(files)                   // Just `require('vinyl-fs').src`.
-     toga.dest(directory)              // Just `require('vinyl-fs').dest`.
+// Primary interface
+toga.src(files)                   // Just `require('vinyl-fs').src`.
+toga.dest(directory)              // Just `require('vinyl-fs').dest`.
+toga.pipe(stream)                 // Transform stream.
 
-     toga.parser(name [, options])     // Loads parser `name` and calls with `options`.
-     toga.formatter(name [, options])  // Loads formatter `name` and calls with `options`.
-     toga.compiler(name [, options])   // Loads compiler `name` and calls with `options`.
+// Convenience methods
+toga.parser(name [, options])     // Requires `toga-parser-[name]` and calls with `options`.
+toga.formatter(name [, options])  // Requires `toga-formatter-[name]` and calls with `options`.
+toga.compiler(name [, options])   // Requires `toga-compiler-[name]` and calls with `options`.
+```
 
 #### Example
 
 ```js
 var toga = require('toga');
-var files = [
-    './src/docs/**/*.md',
-    './src/assets/**/*.css',
-    './src/assets/**/*.js'
-];
+var files = {
+    src: [
+        './src/docs/**/*.md',
+        './src/assets/**/*.css',
+        './src/assets/**/*.js'
+    ],
+    dest: './web/docs'
+};
 
-// Gulp-like
-toga.src(files)
+// Pipes (clear)
+toga.src(files.src)
     .pipe(toga.parser('markdown')),
     .pipe(toga.parser('handlebars')),
     .pipe(toga.parser('css')),
@@ -41,10 +49,10 @@ toga.src(files)
     .pipe(toga.formatter('google-annotations')),
     .pipe(toga.formatter('markdown')),
     .pipe(toga.compiler('pura', { ... }))
-    .pipe(toga.dest('./web/docs'));
+    .pipe(toga.dest(files.dest));
 
-// Fluent
-toga.read(files)
+// Fluent (convenient)
+toga.read(files.src)
     .parse('markdown')
     .parse('handlebars')
     .parse('css')
@@ -53,11 +61,22 @@ toga.read(files)
     .format('google-annotations')
     .format('markdown')
     .compile('pura', { ... })
-    .write('./web/docs');
+    .write(files.dest);
+
+// Config (magical)
+toga({
+    src: files.src,
+    dest: files.dest,
+    parsers: ['markdown', 'handlebars', 'css', 'js', 'perl'],
+    formatters: ['google-annotations', 'markdown'],
+    compilers: ['pura'],
+    pura: { ... }
+});
 ```
 
 ### CLI
 
+```
     toga
 
         -c, --config <file>   Alternate path to configuration. [Default: togafile.js]
@@ -68,6 +87,7 @@ toga.read(files)
     toga init [file]
 
         [file]                Optional file name. [Default: togafile.js]
+```
 
 ## Flow
 
