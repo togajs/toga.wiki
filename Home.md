@@ -44,7 +44,7 @@ toga.src(files)
     .pipe(toga.dest('./web/docs'));
 
 // Fluent
-toga.src(files)
+toga.read(files)
     .parse('markdown')
     .parse('handlebars')
     .parse('css')
@@ -53,7 +53,7 @@ toga.src(files)
     .format('google-annotations')
     .format('markdown')
     .compile('pura', { ... })
-    .dest('./web/docs');
+    .write('./web/docs');
 ```
 
 ### CLI
