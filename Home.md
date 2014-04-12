@@ -138,26 +138,29 @@ toga({
 
 ## Specs
 
-- AST
-  - Root
-    - `type` _`String`_ - Always "Tunic".
-    - `blocks` _`Array.<Code|Comment>`_
-  - Code
-    - `type` _`String`_ - Always "Code".
-    - `body` _`String`_
-  - Comment
-    - `type` _`String`_ - Always "Comment".
-    - `description` _`String`_
-    - `tags` _`Array.<Tag>`_
-  - Tag
-    - `tag` _`String`_
-    - `type` _`String`_
-    - `name` _`String`_
-    - `description` _`String`_
-- Manifest
-  - Root
-    - `title` _`String`_
-    - `tree` _`Array.<File>`_
-  - File
-    - `title` _`String`_
-    - `path` _`String`_
+### AST
+
+- Root
+  - `type` _`String`_ - Always "Tunic".
+  - `blocks` _`Array.<Code|Comment>`_
+- Code
+  - `type` _`String`_ - Always "Code".
+  - `body` _`String`_
+- Comment
+  - `type` _`String`_ - Always "Comment".
+  - `description` _`String`_
+  - `tags` _`Array.<Tag>`_
+- Tag
+  - `tag` _`String`_
+  - `type` _`String`_
+  - `name` _`String`_
+  - `description` _`String`_
+
+### Manifest
+
+- Root
+  - `title` _`String`_
+  - `tree` _`Array.<File>`_
+- File
+  - `title` _`String`_
+  - `path` _`String`_
