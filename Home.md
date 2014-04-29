@@ -44,20 +44,18 @@ var files = {
     dest: './web/docs'
 };
 
-// Pipes (clear, extensible, verbose)
+// Pipes (clear, extensible, verbose, vinyl based)
 toga.src(files.src)
     .pipe(toga.parser('markdown'))
     .pipe(toga.parser('handlebars'))
     .pipe(toga.parser('css'))
     .pipe(toga.parser('js'))
     .pipe(toga.parser('perl'))
-    .pipe(parser())
     .pipe(toga.formatter('google-annotations'))
     .pipe(toga.formatter('markdown'))
-    .pipe(formatter())
     .pipe(toga.compiler('pura', { ... }))
-    .pipe(toga.dest(files.dest))
-    .pipe(compiler({ ... }));
+    .pipe(compiler({ ... }))
+    .pipe(toga.dest(files.dest));
 
 // Fluent (less clear, enforces standards, convenient)
 toga.read(files.src)
