@@ -46,15 +46,18 @@ var files = {
 
 // Pipes (clear, extensible, verbose)
 toga.src(files.src)
-    .pipe(toga.parser('markdown')),
-    .pipe(toga.parser('handlebars')),
-    .pipe(toga.parser('css')),
-    .pipe(toga.parser('js')),
-    .pipe(toga.parser('perl')),
-    .pipe(toga.formatter('google-annotations')),
-    .pipe(toga.formatter('markdown')),
+    .pipe(toga.parser('markdown'))
+    .pipe(toga.parser('handlebars'))
+    .pipe(toga.parser('css'))
+    .pipe(toga.parser('js'))
+    .pipe(toga.parser('perl'))
+    .pipe(parser())
+    .pipe(toga.formatter('google-annotations'))
+    .pipe(toga.formatter('markdown'))
+    .pipe(formatter())
     .pipe(toga.compiler('pura', { ... }))
-    .pipe(toga.dest(files.dest));
+    .pipe(toga.dest(files.dest))
+    .pipe(compiler({ ... }));
 
 // Fluent (less clear, enforces standards, convenient)
 toga.read(files.src)
@@ -66,6 +69,7 @@ toga.read(files.src)
     .format('google-annotations')
     .format('markdown')
     .compile('pura', { ... })
+    .compile(compiler({ ... }))
     .write(files.dest);
 
 
