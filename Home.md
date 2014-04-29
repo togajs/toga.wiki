@@ -13,17 +13,22 @@ Source code for an entire project will be streamed into documentation, via [Tran
 ### API
 
 ```js
-var toga = require('toga');       // Loads toga.
+var toga = require('toga');      // Loads toga.
 
 // Primary interface
-toga.src(files)                   // Just `require('vinyl-fs').src`.
-toga.dest(directory)              // Just `require('vinyl-fs').dest`.
-toga.pipe(stream)                 // Transform stream.
+toga.src(files)                  // Just `require('vinyl-fs').src`.
+toga.dest(directory)             // Just `require('vinyl-fs').dest`.
+toga.pipe(stream)                // Stream pipe.
+toga.parser(name [, options])    // Requires `toga-parser-[name]` and calls with `options`.
+toga.formatter(name [, options]) // Requires `toga-formatter-[name]` and calls with `options`.
+toga.compiler(name [, options])  // Requires `toga-compiler-[name]` and calls with `options`.
 
-// Convenience methods
-toga.parser(name [, options])     // Requires `toga-parser-[name]` and calls with `options`.
-toga.formatter(name [, options])  // Requires `toga-formatter-[name]` and calls with `options`.
-toga.compiler(name [, options])   // Requires `toga-compiler-[name]` and calls with `options`.
+// Fluent interface
+toga.read(files)                 // Fluent equivalent of `.src()`.
+toga.parse(name [, options])     // Requires `toga-parser-[name]` and calls with `options`.
+toga.format(name [, options])    // Requires `toga-formatter-[name]` and calls with `options`.
+toga.compile(name [, options])   // Requires `toga-compiler-[name]` and calls with `options`.
+toga.write(files)                // Fluent equivalent of `.dest()`.
 ```
 
 #### Example
@@ -63,15 +68,20 @@ toga.read(files.src)
     .compile('pura', { ... })
     .write(files.dest);
 
-// Config (magical, name collisions, terse)
-toga({
+
+// Grunt config (karma-like, magical, name collisions, terse, sucks)
+toga: {
     src: files.src,
     dest: files.dest,
+
+    // Loaders
     parsers: ['markdown', 'handlebars', 'css', 'js', 'perl'],
     formatters: ['google-annotations', 'markdown'],
     compilers: ['pura'],
+
+    // Options
     pura: { ... }
-});
+}
 ```
 
 ### CLI
