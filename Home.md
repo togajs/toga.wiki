@@ -106,9 +106,9 @@ toga: {
 - File -> Parser -> AST
   - Parses source files and generates file-specific ASTs
   - Manifest of parsed files and provides data on flush
-- AST -> Compiler -> AST
+- AST -> Formatter -> AST
   - Visits AST nodes and compiles certain values to new values
-- AST -> Generator -> File
+- AST -> Compiler -> File
   - Consumes file-specific ASTs and generates themed documentation files.
   - Consumes parser-specific data and provides to theme as JSON
 
