@@ -112,6 +112,36 @@ toga: {
   - Consumes file-specific ASTs and generates themed documentation files.
   - Consumes parser-specific data and provides to theme as JSON
 
+## Specs
+
+### AST
+
+- Root
+  - `type` _`String`_ - Always "Document".
+  - `blocks` _`Array.<Code|Comment>`_
+- Code
+  - `type` _`String`_ - Always "Code".
+  - `body` _`String`_
+- Comment
+  - `type` _`String`_ - Always "Comment".
+  - `description` _`String`_
+  - `tags` _`Array.<Tag>`_
+- Tag
+  - `tag` _`String`_
+  - `type` _`String`_
+  - `name` _`String`_
+  - `description` _`String`_
+
+### Manifest
+
+- Root
+  - `title` _`String`_
+  - `tree` _`Array.<File>`_
+- File
+  - `title` _`String`_
+  - `path` _`String`_
+
+
 ## Plugins
 
 - toga-parser-markdown
@@ -130,32 +160,3 @@ toga: {
 - toga-compiler-pura
   - consumes ASTs and generates documentation files for source files
   - consumes manifests and generates navigation trees and searchable json indexes
-
-# Specs
-
-## AST
-
-- Root
-  - `type` _`String`_ - Always "Document".
-  - `blocks` _`Array.<Code|Comment>`_
-- Code
-  - `type` _`String`_ - Always "Code".
-  - `body` _`String`_
-- Comment
-  - `type` _`String`_ - Always "Comment".
-  - `description` _`String`_
-  - `tags` _`Array.<Tag>`_
-- Tag
-  - `tag` _`String`_
-  - `type` _`String`_
-  - `name` _`String`_
-  - `description` _`String`_
-
-## Manifest
-
-- Root
-  - `title` _`String`_
-  - `tree` _`Array.<File>`_
-- File
-  - `title` _`String`_
-  - `path` _`String`_
