@@ -79,7 +79,7 @@ toga: {
     // Loaders
     parsers: ['markdown', 'handlebars', 'css', 'js', 'perl'],
     formatters: ['google-annotations', 'markdown'],
-    compilers: ['pura'],
+    compilers: ['pura', compiler({ ... })],
 
     // Options
     pura: { ... }
