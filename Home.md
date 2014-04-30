@@ -153,7 +153,7 @@ toga: {
 ### AST
 
 - Root
-  - `type` _`String`_ - Always "Tunic".
+  - `type` _`String`_ - Always "Document".
   - `blocks` _`Array.<Code|Comment>`_
 - Code
   - `type` _`String`_ - Always "Code".
