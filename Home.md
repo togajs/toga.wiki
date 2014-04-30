@@ -44,7 +44,7 @@ var files = {
     dest: './web/docs'
 };
 
-// Pipes (clear, extensible, verbose, vinyl based)
+// Pipes (clear, extensible, verbose)
 toga.src(files.src)
     .pipe(toga.parser('markdown'))
     .pipe(toga.parser('handlebars'))
@@ -71,7 +71,7 @@ toga.read(files.src)
     .write(files.dest);
 
 
-// Grunt config (karma-like, magical, name collisions, terse, sucks)
+// Grunt config (magical, name collisions, terse, sucks)
 toga: {
     src: files.src,
     dest: files.dest,
