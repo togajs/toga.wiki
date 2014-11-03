@@ -15,75 +15,80 @@ Source code for an entire project will be streamed into documentation, via [Tran
 ```js
 var toga = require('toga');      // Loads toga.
 
-// Primary interface
 toga.src(files)                  // Just `require('vinyl-fs').src`.
 toga.dest(directory)             // Just `require('vinyl-fs').dest`.
-toga.pipe(stream)                // Stream pipe.
-toga.parser(name [, options])    // Requires `toga-parser-[name]` and calls with `options`.
-toga.formatter(name [, options]) // Requires `toga-formatter-[name]` and calls with `options`.
-toga.compiler(name [, options])  // Requires `toga-compiler-[name]` and calls with `options`.
-
-// Fluent interface
-toga.read(files)                 // Fluent equivalent of `.src()`.
-toga.parse(name [, options])     // Requires `toga-parser-[name]` and calls with `options`.
-toga.format(name [, options])    // Requires `toga-formatter-[name]` and calls with `options`.
-toga.compile(name [, options])   // Requires `toga-compiler-[name]` and calls with `options`.
-toga.write(files)                // Fluent equivalent of `.dest()`.
+toga.join(stream)                // Just `require('multistream')`.
 ```
 
 #### Example
 
+##### Basic
+
 ```js
-var toga = require('toga');
-var files = {
-    src: [
-        './src/docs/**/*.md',
-        './src/assets/**/*.css',
-        './src/assets/**/*.js'
-    ],
-    dest: './web/docs'
-};
+var toga = require('toga'),
+    css = require('toga-css'),
+    js = require('toga-js'),
+    md = require('toga-markdown'),
+    pura = require('toga-pura'),
+    config = {
+        src: [
+            './src/docs/**/*.md',
+            './src/assets/**/*.css',
+            './src/assets/**/*.js'
+        ],
+        dest: './web/docs'
+    };
 
-// Pipes (clear, extensible, verbose) -> Gulp
-toga.src(files.src)
-    .pipe(toga.parser('markdown'))
-    .pipe(toga.parser('handlebars'))
-    .pipe(toga.parser('css'))
-    .pipe(toga.parser('js'))
-    .pipe(toga.parser('perl'))
-    .pipe(toga.formatter('google-annotations'))
-    .pipe(toga.formatter('markdown'))
-    .pipe(toga.compiler('pura', { ... }))
-    .pipe(compiler({ ... }))
-    .pipe(toga.dest(files.dest));
+toga
+    .src(config.src)
+    .pipe(css.parser())
+    .pipe(js.parser())
+    .pipe(md.formatter())
+    .pipe(pura.compiler())
+    .pipe(toga.dest(config.dest));
+```
 
-// Fluent (less clear, enforces standards, convenient) -> Human
-toga.read(files.src)
-    .parse('markdown')
-    .parse('handlebars')
-    .parse('css')
-    .parse('js'),
-    .parse('perl'),
-    .format('google-annotations')
-    .format('markdown')
-    .compile('pura', { ... })
-    .compile(compiler({ ... }))
-    .write(files.dest);
+##### Advanced
 
+```
+var toga = require('toga'),
+    css = require('toga-css'),
+    js = require('toga-js'),
+    perl = require('toga-perl'),
+    md = require('toga-markdown'),
+    sample = require('toga-sample'),
+    pod = require('toga-pod'),
+    pura = require('toga-pura'),
 
-// Config (magical, name collisions, terse, sucks) -> Grunt
-toga: {
-    src: files.src,
-    dest: files.dest,
+    config = {
+        manual: './src/assets/**/*.md',
+        css: './src/assets/**/*.css',
+        js: './src/assets/**/*.js',
+        perl: './src/docs/**/*.{pl,pm}',
+        dest: './web/docs'
+    },
 
-    // Loaders
-    parsers: ['markdown', 'handlebars', 'css', 'js', 'perl'],
-    formatters: ['google-annotations', 'markdown'],
-    compilers: ['pura', compiler({ ... })],
+    manual = toga
+        .src(config.manual)
+        .pipe(md.parser())
+        .pipe(md.formatter()),
 
-    // Options
-    pura: { ... }
-}
+    client = toga
+        .src(config.css)
+        .pipe(css.parser())
+        .pipe(js.parser())
+        .pipe(md.formatter())
+        .pipe(sample.formatter()),
+
+    server = toga
+        .src(config.perl)
+        .pipe(perl.parser())
+        .pipe(pod.formatter());
+
+toga
+    .join(manual, client, server)
+    .pipe(pura.compiler())
+    .pipe(toga.dest(config.dest));
 ```
 
 ### CLI
@@ -144,19 +149,23 @@ toga: {
 
 ## Plugins
 
-- toga-parser-markdown
-  - parses front-matter, a la [Jekyll](http://jekyllrb.com/docs/frontmatter/)
-  - generates manifest
-- toga-parser-css
-  - parses cssdoc blocks and generates AST
-  - generates manifest, including paths of top-level css files to include in demo iframes
-- toga-parser-js
-  - parses jsdoc blocks and generates AST
-  - generates manifest
-- toga-formatter-google-annotations
-  - visits `Comment.tags.type` and formats values
-- toga-formatter-markdown
-  - visits `Comment.description` and `Comment.tags.description` and formats values
-- toga-compiler-pura
-  - consumes ASTs and generates documentation files for source files
-  - consumes manifests and generates navigation trees and searchable json indexes
+- toga-css
+  - parser()
+    - parses cssdoc blocks and generates AST
+    - generates manifest, including paths of top-level css files to include in demo iframes
+- toga-js
+  - parser()
+    - parses jsdoc blocks and generates AST
+- toga-markdown
+  - parser()
+    - parses front-matter, a la [Jekyll](http://jekyllrb.com/docs/frontmatter/)
+    - parses rest of document as markdown
+  - formatter()
+    - visits `Comment.description` and `Comment.tags.description` nodes and formats values
+- toga-google-annotations
+  - formatter()
+    - visits `Comment.tags.type` nodes and formats values
+- toga-pura
+  - compiler()
+    - consumes ASTs and generates documentation files for source files
+    - consumes manifests and generates navigation trees and searchable json indexes
