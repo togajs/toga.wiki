@@ -147,9 +147,10 @@ toga
 - toga-front-matter
   - parser()
     - visits first `Comment.description` and parses yaml front-matter
+    - adds `frontMatter` property to `file`
 - toga-markdown
   - parser()
-    - parses document as markdown and generates AST containing a single `Comment.description`.
+    - generates AST containing a single `Comment.description`.
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
 - toga-google-annotations
