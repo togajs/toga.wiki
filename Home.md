@@ -110,7 +110,6 @@ toga
 
 - File -> Parser -> AST
   - Parses source files and generates file-specific ASTs
-  - Manifest of parsed files and provides data on flush
 - AST -> Formatter -> AST
   - Visits AST nodes and compiles certain values to new values
 - AST -> Compiler -> File
@@ -137,35 +136,31 @@ toga
   - `name` _`String`_
   - `description` _`String`_
 
-### Manifest
-
-- Root
-  - `title` _`String`_
-  - `tree` _`Array.<File>`_
-- File
-  - `title` _`String`_
-  - `path` _`String`_
-
-
 ## Plugins
 
 - toga-css
   - parser()
     - parses cssdoc blocks and generates AST
-    - generates manifest, including paths of top-level css files to include in demo iframes
 - toga-js
   - parser()
     - parses jsdoc blocks and generates AST
+- toga-front-matter
+  - parser()
+    - visits first `Comment.description` and parses yaml front-matter
 - toga-markdown
   - parser()
-    - parses front-matter, a la [Jekyll](http://jekyllrb.com/docs/frontmatter/)
-    - parses rest of document as markdown
+    - parses document as markdown and generates AST containing a single `Comment.description`.
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
 - toga-google-annotations
   - formatter()
     - visits `Comment.tags.type` nodes and formats values
+- toga-sample
+  - formatter()
+    - visits `Comment.tags.sample` nodes and generates a live demo in an iframe.
 - toga-pura
   - compiler()
-    - consumes ASTs and generates documentation files for source files
-    - consumes manifests and generates navigation trees and searchable json indexes
+    - consumes ASTs
+    - generates documentation files for source files
+    - generates navigation trees
+    - generates searchable json indexes
