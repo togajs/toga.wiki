@@ -15,9 +15,9 @@ Source code for an entire project will be streamed into documentation, via [Tran
 ```js
 var toga = require('toga'); // Loads toga.
 
-toga.src(files)             // Just `require('vinyl-fs').src`.
-toga.dest(directory)        // Just `require('vinyl-fs').dest`.
-toga.join(stream)           // Just `require('multistream')`.
+toga.src(files);            // Just `require('vinyl-fs').src`.
+toga.dest(directory);       // Just `require('vinyl-fs').dest`.
+toga.join(stream);          // Just `require('multistream')`.
 ```
 
 #### Example
@@ -30,6 +30,7 @@ var toga = require('toga'),
     js = require('toga-js'),
     md = require('toga-markdown'),
     pura = require('toga-pura'),
+
     config = {
         src: [
             './src/docs/**/*.md',
@@ -64,7 +65,7 @@ var toga = require('toga'),
         manual: './src/assets/**/*.md',
         css: './src/assets/**/*.css',
         js: './src/assets/**/*.js',
-        perl: './src/docs/**/*.{pl,pm}',
+        perl: './lib/**/*.{pl,pm}',
         dest: './web/docs'
     },
 
@@ -141,21 +142,27 @@ toga
 - toga-css
   - parser()
     - parses cssdoc blocks and generates AST
-- toga-js
-  - parser()
-    - parses jsdoc blocks and generates AST
 - toga-front-matter
   - parser()
     - visits first `Comment.description` and parses yaml front-matter
     - adds `frontMatter` property to `file`
+- toga-js
+  - parser()
+    - parses jsdoc blocks and generates AST
+- toga-perl
+  - parser()
+    - parses pod blocks and generates AST
 - toga-markdown
   - parser()
-    - generates AST containing a single `Comment.description`.
+    - generates AST containing a single `Comment.description`
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
 - toga-google-annotations
   - formatter()
     - visits `Comment.tags.type` nodes and formats values
+- toga-pod
+  - formatter()
+    - visits `Comment.description` and `Comment.tags.description` nodes and formats values
 - toga-sample
   - formatter()
     - visits `Comment.tags.sample` nodes and generates a live demo in an iframe.
