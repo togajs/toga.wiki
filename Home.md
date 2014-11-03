@@ -146,13 +146,13 @@ toga
   - parser()
     - visits first `Comment.description` and parses yaml front-matter
     - adds `frontMatter` property to `file`
-- toga-js
+- [toga-js](http://github.com/togajs/toga-js)
   - parser()
     - parses jsdoc blocks and generates AST
 - toga-perl
   - parser()
     - parses pod blocks and generates AST
-- toga-markdown
+- [toga-markdown](http://github.com/togajs/toga-markdown)
   - parser()
     - generates AST containing a single `Comment.description`
   - formatter()
@@ -166,7 +166,7 @@ toga
 - toga-sample
   - formatter()
     - visits `Comment.tags.sample` nodes and generates a live demo in an iframe.
-- toga-pura
+- [toga-pura](http://github.com/togajs/toga-pura)
   - compiler()
     - consumes ASTs
     - generates documentation files for source files
