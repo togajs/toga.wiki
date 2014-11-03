@@ -50,7 +50,7 @@ toga
 
 ##### Advanced
 
-```
+```js
 var toga = require('toga'),
     css = require('toga-css'),
     js = require('toga-js'),
