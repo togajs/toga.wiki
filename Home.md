@@ -78,8 +78,8 @@ var toga = require('toga'),
         .src(config.css)
         .pipe(css.parser())
         .pipe(js.parser())
-        .pipe(md.formatter())
-        .pipe(sample.formatter()),
+        .pipe(sample.formatter())
+        .pipe(md.formatter()),
 
     server = toga
         .src(config.perl)
