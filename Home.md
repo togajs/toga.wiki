@@ -17,7 +17,7 @@ var toga = require('toga'); // Loads toga.
 
 toga.src(files);            // Just `require('vinyl-fs').src`.
 toga.dest(directory);       // Just `require('vinyl-fs').dest`.
-toga.join(stream);          // Just `require('multistream')`.
+toga.join(stream, ...);     // Just `require('multistream')`.
 ```
 
 #### Example
