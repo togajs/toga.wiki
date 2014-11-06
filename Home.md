@@ -139,7 +139,7 @@ toga
 
 ## Plugins
 
-- toga-css
+- [toga-css](http://github.com/togajs/toga-css)
   - parser()
     - parses cssdoc blocks and generates AST
 - toga-front-matter
@@ -152,6 +152,9 @@ toga
 - toga-perl
   - parser()
     - parses pod blocks and generates AST
+- toga-php
+  - parser()
+    - parses phpdoc blocks and generates AST
 - [toga-markdown](http://github.com/togajs/toga-markdown)
   - parser()
     - generates AST containing a single `Comment.description`
