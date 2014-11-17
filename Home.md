@@ -155,6 +155,9 @@ toga
 - toga-php
   - parser()
     - parses phpdoc blocks and generates AST
+- toga-python
+  - parser()
+    - parses pydoc blocks and generates AST
 - [toga-markdown](http://github.com/togajs/toga-markdown)
   - parser()
     - generates AST containing a single `Comment.description`
