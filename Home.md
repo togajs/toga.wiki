@@ -141,7 +141,7 @@ toga
 
 - [toga-css](http://github.com/togajs/toga-css)
   - parser()
-    - parses doc blocks for CSS, LESS, and SASS and generates AST
+    - parses doc blocks for CSS, LESS, and SCSS and generates AST
 - toga-front-matter
   - parser()
     - visits first `Comment.description` and parses yaml front-matter
