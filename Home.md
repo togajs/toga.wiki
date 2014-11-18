@@ -178,3 +178,20 @@ toga
     - generates documentation files for source files
     - generates navigation trees
     - generates searchable json indexes
+
+# Resources
+
+## Useful
+
+- http://lunrjs.com/
+
+## Inspiration
+
+- http://usejsdoc.org/
+- http://yui.github.io/yuidoc/
+- https://github.com/tj/dox
+- https://readthedocs.org
+- http://perldoc.perl.org
+- http://www.styleguides.io
+- http://jekyllrb.com/
+- http://www.metalsmith.io/
