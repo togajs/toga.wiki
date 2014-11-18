@@ -187,11 +187,11 @@ toga
 
 ## Inspiration
 
-- http://usejsdoc.org/
-- http://yui.github.io/yuidoc/
+- http://usejsdoc.org
+- http://yui.github.io/yuidoc
 - https://github.com/tj/dox
 - https://readthedocs.org
 - http://perldoc.perl.org
 - http://www.styleguides.io
-- http://jekyllrb.com/
-- http://www.metalsmith.io/
+- http://jekyllrb.com
+- http://www.metalsmith.io
