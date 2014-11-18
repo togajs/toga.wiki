@@ -95,16 +95,15 @@ toga
 ### CLI
 
 ```
-    toga
+    Usage: toga [options]
 
-        -c, --config <file>   Alternate path to configuration. [Default: togafile.js]
-        -h, --help            Display this help message.    
-        -v, --verbose         Log actions as they happen.
-        -V, --version         Display version number.
+    Options:
 
-    toga init [file]
-
-        [file]                Optional file name. [Default: togafile.js]
+        -h, --help           output usage information
+        -c, --config <file>  specify configuration file [togafile.js]
+        -d, --cwd <dir>      specify working directory [.]
+        -v, --verbose        log actions as they happen
+        -V, --version        output the version number
 ```
 
 ## Flow
