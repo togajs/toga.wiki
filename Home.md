@@ -195,3 +195,4 @@ toga
 - http://www.styleguides.io
 - http://jekyllrb.com
 - http://www.metalsmith.io
+- https://github.com/Polymer/docs
