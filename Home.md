@@ -23,11 +23,11 @@ toga.join(stream, ...); // Just `require('multistream')`.
 ### Plugin API Convention
 
 ```js
-var plugin = require('toga-plugin'); // Loads plugin
+var plugin = require('toga-plugin'); // Loads plugin.
 
-plugin.parser();    // returns transform stream which converts code file to ast
-plugin.formatter(); // returns transform stream which modifies ast
-plugin.compiler();  // returns transform stream which converts ast to documentation file
+plugin.parser();    // Returns transform stream which converts code file to ast.
+plugin.formatter(); // Returns transform stream which modifies ast.
+plugin.compiler();  // Returns transform stream which converts ast to documentation file.
 ```
 
 ### Example
