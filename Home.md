@@ -30,9 +30,9 @@ plugin.formatter(); // returns transform stream which modifies ast
 plugin.compiler();  // returns transform stream which converts ast to documentation file
 ```
 
-#### Example
+### Example
 
-##### Basic
+#### Basic
 
 ```js
 var toga = require('toga'),
@@ -59,7 +59,7 @@ toga
     .pipe(toga.dest(config.dest));
 ```
 
-##### Advanced
+#### Advanced
 
 ```js
 var toga = require('toga'),
