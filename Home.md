@@ -8,16 +8,26 @@ One tool and one destination for all project documentation including user guides
 
 Source code for an entire project will be streamed into documentation, via [Transform Streams](http://nodejs.org/api/stream.html#stream_class_stream_transform), a la [gulp](http://gulpjs.com/).
 
-## Interface
+## Interfaces
 
-### API
+### Toga API
 
 ```js
 var toga = require('toga'); // Loads toga.
 
-toga.src(files);            // Just `require('vinyl-fs').src`.
-toga.dest(directory);       // Just `require('vinyl-fs').dest`.
-toga.join(stream, ...);     // Just `require('multistream')`.
+toga.src(files);        // Just `require('vinyl-fs').src`.
+toga.dest(directory);   // Just `require('vinyl-fs').dest`.
+toga.join(stream, ...); // Just `require('multistream')`.
+```
+
+### Plugin API Convention
+
+```js
+var plugin = require('toga-plugin'); // Loads plugin
+
+plugin.parser();    // returns transform stream which converts code file to ast
+plugin.formatter(); // returns transform stream which modifies ast
+plugin.compiler();  // returns transform stream which converts ast to documentation file
 ```
 
 #### Example
