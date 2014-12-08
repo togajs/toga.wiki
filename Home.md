@@ -134,6 +134,7 @@ Options:
 
 - Root
   - `type` _`String`_ - Always "Document".
+  - `index` _`Object`_ - Searchable index record for lunr.
   - `blocks` _`Array.<Code|Comment>`_
 - Code
   - `type` _`String`_ - Always "Code".
@@ -147,6 +148,18 @@ Options:
   - `type` _`String`_
   - `name` _`String`_
   - `description` _`String`_
+
+## Navtree
+
+Based on the advanced example:
+
+```
+Home
+|- Manual
+|- Styleguide
+|- JavaScript API
+`- Perl API
+```
 
 ## Plugins
 
