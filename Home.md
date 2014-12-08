@@ -135,6 +135,7 @@ Options:
 - Root
   - `type` _`String`_ - Always "Document".
   - `index` _`Object`_ - Searchable index record for lunr.
+  - `nav` _`Array.<Object>`_ - Document breadcrumbs for navtree generation.
   - `blocks` _`Array.<Code|Comment>`_
 - Code
   - `type` _`String`_ - Always "Code".
