@@ -165,6 +165,9 @@ Home
 |  `- Modules
 |- JavaScript API
 |  |- Constants
+|  |  |- Events
+|  |  |- Locale
+|  |  `- Settings
 |  |- Controllers
 |  |- Models
 |  `- Views
