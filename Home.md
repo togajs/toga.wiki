@@ -172,8 +172,10 @@ Home
 |  |- Models
 |  `- Views
 `- Perl API
-   |- ...
-   `- ...
+   |- WebGUI
+   |  |- Account
+   |  |- Admin
+...
 ```
 
 ## Plugins
