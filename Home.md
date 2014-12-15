@@ -157,9 +157,20 @@ Based on the advanced example:
 ```
 Home
 |- Manual
+|  |- Getting Started
+|  `- Installation
 |- Styleguide
+|  |- Content
+|  |- Layout
+|  `- Modules
 |- JavaScript API
+|  |- Constants
+|  |- Controllers
+|  |- Models
+|  `- Views
 `- Perl API
+   |- ...
+   `- ...
 ```
 
 ## Plugins
