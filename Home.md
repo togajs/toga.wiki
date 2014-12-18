@@ -134,9 +134,13 @@ Options:
 
 - Root
   - `type` _`String`_ - Always "Document".
-  - `index` _`Object`_ - Searchable index record for lunr.
-  - `nav` _`Array.<Object>`_ - Document breadcrumbs for navtree generation.
+  - `meta` _`Metadata`_ - Document metadata for navtree generation.
   - `blocks` _`Array.<Code|Comment>`_
+- Metadata
+  - `type` _`String`_ - Always "Metadata".
+  - `title` _`String`_
+  - `id` _`String`_
+  - `parent` _`String`_
 - Code
   - `type` _`String`_ - Always "Code".
   - `body` _`String`_
@@ -204,9 +208,9 @@ Home
     - generates AST containing a single `Comment.description`
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
-- toga-google-annotations
+- toga-closure-types
   - formatter()
-    - visits `Comment.tags.type` nodes and formats values
+    - visits `Comment.tags.type` nodes and formats values as Google Closure [type expressions](https://developers.google.com/closure/compiler/docs/js-for-compiler#types).
 - toga-pod
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
