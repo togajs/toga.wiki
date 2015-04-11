@@ -232,6 +232,7 @@ Home
 
 ## Inspiration
 
+- http://tripit.github.io/slate
 - http://usejsdoc.org
 - http://yui.github.io/yuidoc
 - https://github.com/tj/dox
