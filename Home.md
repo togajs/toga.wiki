@@ -34,7 +34,7 @@ plugin.compiler();  // Returns transform stream which converts ast to documentat
 
 ### Static Assets
 
-Any plugin may emit static assets during the flush phase. Assets should be vinyl files plus two properties:
+Any plugin may push static assets into the pipeline during the flush phase. Assets should be Vinyl files plus two properties:
 
 - `isAsset` `{Boolean}` Set to `true`.
 - `fromPlugin` `{String}` Name of the plugin the asset is from.
