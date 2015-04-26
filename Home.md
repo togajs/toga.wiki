@@ -32,6 +32,15 @@ plugin.formatter(); // Returns transform stream which modifies ast.
 plugin.compiler();  // Returns transform stream which converts ast to documentation file.
 ```
 
+### Static Assets
+
+Any plugin may emit static assets during the flush phase. Assets should be vinyl files plus two properties:
+
+- `isAsset` `{Boolean}` Set to `true`.
+- `fromPlugin` `{String}` Name of the plugin the asset is from.
+
+The assets should be static content that can be natively handled by a browser (html, css, js, image, video, etc). Each asset will be placed into a private directory specific to the plugin.
+
 ### Example
 
 #### Basic
@@ -153,15 +162,6 @@ Options:
   - `type` _`String`_
   - `name` _`String`_
   - `description` _`String`_
-
-## Assets
-
-Any plugin may emit static assets during the flush phase. Assets should be vinyl files plus two properties:
-
-- `isAsset` `{Boolean}` Set to `true`.
-- `fromPlugin` `{String}` Name of the plugin the asset is from.
-
-The assets should be static content that can be natively handled by a browser (html, css, js, image, video, etc). Each asset will be placed into a private directory specific to the plugin.
 
 ## Plugins
 
