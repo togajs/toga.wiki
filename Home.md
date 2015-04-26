@@ -154,33 +154,14 @@ Options:
   - `name` _`String`_
   - `description` _`String`_
 
-## Navtree
+## Assets
 
-Based on the advanced example:
+Any plugin may emit static assets during the flush phase. Assets should be vinyl files plus two properties:
 
-```
-Home
-|- Manual
-|  |- Getting Started
-|  `- Installation
-|- Styleguide
-|  |- Content
-|  |- Layout
-|  `- Modules
-|- JavaScript API
-|  |- Constants
-|  |  |- Events
-|  |  |- Locale
-|  |  `- Settings
-|  |- Controllers
-|  |- Models
-|  `- Views
-`- Perl API
-   |- WebGUI
-   |  |- Account
-   |  |- Admin
-...
-```
+- `isAsset` `{Boolean}` Set to `true`.
+- `fromPlugin` `{String}` Name of the plugin the asset is from.
+
+The assets should be static content that can be natively handled by a browser (html, css, js, image, video, etc). Each asset will be placed into a private directory specific to the plugin.
 
 ## Plugins
 
