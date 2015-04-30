@@ -165,6 +165,8 @@ Options:
 
 ## Plugins
 
+### Launch Targets
+
 - [toga-css](http://github.com/togajs/toga-css)
   - parser()
     - parses doc blocks for CSS, LESS, and SCSS and generates AST
@@ -205,7 +207,7 @@ Options:
     - generates navigation trees
     - generates searchable json indexes
 
-## Engines
+### Optional base classes
 
 - [tunic](http://github.com/togajs/tunic)
   - Base tag parser and AST generator
