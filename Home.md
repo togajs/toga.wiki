@@ -209,11 +209,11 @@ Options:
 
 ### Optional base classes
 
-- [toga-tunic](http://github.com/togajs/tunic)
+- [@toga/tunic](http://github.com/togajs/tunic)
   - Base tag parser and AST generator
-- [toga-tailor](http://github.com/togajs/tailor)
+- [@toga/tailor](http://github.com/togajs/tailor)
   - Base tag formatter and AST tree walker
-- [toga-trabea](http://github.com/togajs/trabea)
+- [@toga/trabea](http://github.com/togajs/trabea)
   - Base template compiler ([handlebars](http://handlebarsjs.com)) and search indexer ([lunr](http://lunrjs.com))
 
 # Resources
