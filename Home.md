@@ -200,12 +200,12 @@ Options:
 - toga-sample
   - formatter()
     - visits `Comment.tags.sample` nodes and generates a live demo in an iframe.
+- [toga-pulla](http://github.com/togajs/toga-pulla)
+  - compiler()
+    - A dark toga theme.
 - [toga-pura](http://github.com/togajs/toga-pura)
   - compiler()
-    - consumes ASTs
-    - generates documentation files for source files
-    - generates navigation trees
-    - generates searchable json indexes
+    - A light toga theme.
 
 ### Optional base classes
 
