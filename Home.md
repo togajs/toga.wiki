@@ -205,11 +205,12 @@ Options:
     - generates navigation trees
     - generates searchable json indexes
 
+## Engines
+
+- [tunic](http://github.com/togajs/tunic) Base tag parser and AST generator
+- [trabea](http://github.com/togajs/trabea) Base template compiler ([handlebars](http://handlebarsjs.com)) and search indexer ([lunr](http://lunrjs.com))
+
 # Resources
-
-## Useful
-
-- http://lunrjs.com/
 
 ## Inspiration
 
