@@ -167,54 +167,54 @@ Options:
 
 ### Launch Targets
 
-- [toga-css](http://github.com/togajs/toga-css)
+- [ ] [toga-css](http://github.com/togajs/toga-css)
   - parser()
     - parses doc blocks for CSS, LESS, and SCSS and generates AST
-- toga-front-matter
+- [ ] toga-front-matter
   - parser()
     - visits first `Comment.description` and parses yaml front-matter
     - adds `frontMatter` property to `file`
-- [toga-js](http://github.com/togajs/toga-js)
+- [ ] [toga-js](http://github.com/togajs/toga-js)
   - parser()
     - parses jsdoc blocks and generates AST
-- toga-perl
+- [ ] toga-perl
   - parser()
     - parses pod blocks and generates AST
-- toga-php
+- [ ] toga-php
   - parser()
     - parses phpdoc blocks and generates AST
-- toga-python
+- [ ] toga-python
   - parser()
     - parses pydoc blocks and generates AST
-- [toga-markdown](http://github.com/togajs/toga-markdown)
+- [ ] [toga-markdown](http://github.com/togajs/toga-markdown)
   - parser()
     - generates AST containing a single `Comment.description`
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
-- toga-closure-types
+- [ ] toga-closure-types
   - formatter()
     - visits `Comment.tags.type` nodes and formats values as Google Closure [type expressions](https://developers.google.com/closure/compiler/docs/js-for-compiler#types).
-- toga-pod
+- [ ] toga-pod
   - formatter()
     - visits `Comment.description` and `Comment.tags.description` nodes and formats values
-- toga-sample
+- [ ] toga-sample
   - formatter()
     - visits `Comment.tags.sample` nodes and generates a live demo in an iframe.
-- [toga-pulla](http://github.com/togajs/toga-pulla)
+- [ ] [toga-pulla](http://github.com/togajs/toga-pulla)
   - compiler()
     - A dark toga theme.
-- [toga-pura](http://github.com/togajs/toga-pura)
+- [ ] [toga-pura](http://github.com/togajs/toga-pura)
   - compiler()
     - A light toga theme.
 
 ### Optional base classes
 
-- [@toga/tunic](http://github.com/togajs/tunic)
+- [tunic](http://github.com/togajs/tunic)
   - Base tag parser and AST generator
-- [@toga/tailor](http://github.com/togajs/tailor)
+- [trifle](http://github.com/togajs/trifle)
   - Base tag formatter and AST tree walker
-- [@toga/trabea](http://github.com/togajs/trabea)
-  - Base template compiler ([handlebars](http://handlebarsjs.com)) and search indexer ([lunr](http://lunrjs.com))
+- [trabea](http://github.com/togajs/trabea)
+  - Base compiler and indexer.
 
 # Resources
 
