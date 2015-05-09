@@ -209,11 +209,11 @@ Options:
 
 ### Optional base classes
 
-- [tunic](http://github.com/togajs/tunic)
+- [x] [tunic](http://github.com/togajs/tunic)
   - Base tag parser and AST generator
-- [trifle](http://github.com/togajs/trifle)
+- [ ] [trifle](http://github.com/togajs/trifle)
   - Base tag formatter and AST tree walker
-- [trabea](http://github.com/togajs/trabea)
+- [x] [trabea](http://github.com/togajs/trabea)
   - Base compiler and indexer.
 
 # Resources
