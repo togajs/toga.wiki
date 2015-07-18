@@ -127,7 +127,9 @@ Options:
     -V, --version        output the version number
 ```
 
-## Flow
+## Specs
+
+### Flow
 
 - File -> Parser -> AST
   - Parses source files and generates file-specific ASTs
@@ -137,14 +139,11 @@ Options:
   - Consumes file-specific ASTs and generates themed documentation files.
   - Consumes parser-specific data and provides to theme as JSON
 
-## Specs
-
 ### AST
 
 - Root
   - `type` _`String`_ - Always "Documentation".
-  - `meta` _`Metadata`_ - Document metadata for navtree generation.
-  - `blocks` _`Array.<CommentBlock>`_
+  - `body` _`Array.<CommentBlock>`_
 - CommentBlock
   - `type` _`String`_ - Always "CommentBlock".
   - `description` _`String`_
