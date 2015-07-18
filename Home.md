@@ -142,26 +142,95 @@ Options:
 ### AST
 
 - Root
-  - `type` _`String`_ - Always "Document".
+  - `type` _`String`_ - Always "Documentation".
   - `meta` _`Metadata`_ - Document metadata for navtree generation.
-  - `blocks` _`Array.<Code|Comment>`_
-- Metadata
-  - `type` _`String`_ - Always "Metadata".
-  - `title` _`String`_
-  - `id` _`String`_
-  - `parent` _`String`_
-- Code
-  - `type` _`String`_ - Always "Code".
-  - `body` _`String`_
-- Comment
-  - `type` _`String`_ - Always "Comment".
+  - `blocks` _`Array.<CommentBlock>`_
+- CommentBlock
+  - `type` _`String`_ - Always "CommentBlock".
   - `description` _`String`_
   - `tags` _`Array.<Tag>`_
-- Tag
+  - `trailingCode` _`String`_
+- CommentBlockTag
+  - `type` _`String`_ - Always "CommentBlockTag".
   - `tag` _`String`_
-  - `type` _`String`_
+  - `kind` _`String`_
   - `name` _`String`_
   - `description` _`String`_
+
+#### Example
+
+```js
+/**
+ * # Utilities
+ *
+ * A library of utility methods.
+ *
+ * @class Utilites
+ * @static
+ */
+export default new class Utilities {
+    /**
+     * Escapes the given `html`.
+     *
+     * @method escape
+     * @param {String} html String to escape. 
+     * @return {String} Escaped html.
+     */
+    escape(html) {
+        return String(html)
+            .replace(...);
+    }
+}
+```
+
+```json
+{
+    "type": "Documentation",
+    "body": [
+        {
+            "type": "CommentBlock",
+            "description": "# Utilities\n\nA library of utility methods.",
+            "tags": [
+                {
+                    "type": "CommentBlockTag",
+                    "tag": "class",
+                    "name": "Utilities"
+                },
+                {
+                    "type": "CommentBlockTag",
+                    "tag": "static"
+                }
+            ],
+            "trailingCode": "export default new class Utilities {"
+        },
+        {
+            "type": "CommentBlock",
+            "description": "Escapes the given `html`.",
+            "tags": [
+                {
+                    "type": "CommentBlockTag",
+                    "tag": "method",
+                    "name": "escape"
+                },
+                {
+                    "type": "CommentBlockTag",
+                    "tag": "param",
+                    "kind": "String",
+                    "name": "html",
+                    "description": "String to escape."
+                },
+                {
+                    "type": "CommentBlockTag",
+                    "tag": "return",
+                    "kind": "String",
+                    "description": "Escaped html."
+                }
+            ],
+            "trailingCode": "    escape(html) {\n        return String(html)\n            .replace(...);\n    }\n}"
+        }
+    ]
+}
+```
 
 # Resources
 
