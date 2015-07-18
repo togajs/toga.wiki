@@ -12,7 +12,21 @@ Source code for an entire project will be streamed into documentation, via [Tran
 
 ## Interfaces
 
-### Toga API
+### CLI
+
+```
+Usage: toga [options]
+
+Options:
+
+    -h, --help           output usage information
+    -c, --config <file>  specify configuration file [togafile.js]
+    -d, --cwd <dir>      specify working directory [.]
+    -v, --verbose        log actions as they happen
+    -V, --version        output the version number
+```
+
+### API
 
 ```js
 var toga = require('toga'); // Loads toga.
@@ -114,20 +128,6 @@ toga
     .join(manual, client, server)
     .pipe(pura.compiler())
     .pipe(toga.dest(config.dest));
-```
-
-### CLI
-
-```
-Usage: toga [options]
-
-Options:
-
-    -h, --help           output usage information
-    -c, --config <file>  specify configuration file [togafile.js]
-    -d, --cwd <dir>      specify working directory [.]
-    -v, --verbose        log actions as they happen
-    -V, --version        output the version number
 ```
 
 ## Specs
@@ -238,13 +238,24 @@ export default new class Utilities {
 
 ## Inspiration
 
-- http://tripit.github.io/slate
-- http://usejsdoc.org
-- http://yui.github.io/yuidoc
+### AST
+
+- https://github.com/jquery/esprima
 - https://github.com/tj/dox
-- https://readthedocs.org
-- http://perldoc.perl.org
-- http://www.styleguides.io
+
+### API
+
 - http://jekyllrb.com
-- http://www.metalsmith.io
+- http://metalsmith.io
+- http://usejsdoc.org
+- https://trulia.github.io/hologram/
+- https://yui.github.io/yuidoc
+
+### UX
+
+- https://www.gitbook.com/
 - https://github.com/Polymer/docs
+- http://perldoc.perl.org
+- https://readthedocs.org
+- http://styleguides.io
+- https://tripit.github.io/slate
