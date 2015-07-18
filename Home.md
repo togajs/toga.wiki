@@ -20,9 +20,9 @@ var toga = require('toga'); // Loads toga.
 toga.src(files);        // Just `require('vinyl-fs').src`.
 toga.dest(directory);   // Just `require('vinyl-fs').dest`.
 
+toga.add(...streams);   // Turns streams into tributaries of another.
 toga.map(callback);     // Turns a map function into a transform stream.
-toga.merge(...streams); // Merges multiple readable streams into one.
-toga.push(...streams);  // Pushes objects from a readable stream into a duplex.
+toga.merge(...streams); // Turns multiple readable streams into one.
 ```
 
 ### Plugin API Convention
