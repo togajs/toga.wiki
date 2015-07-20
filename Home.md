@@ -54,7 +54,7 @@ plugin.compiler();  // Returns transform stream which converts ast to documentat
 Any plugin may push static assets into the pipeline during the flush phase. Assets should be Vinyl files plus two properties:
 
 - `isAsset` `{Boolean}` Set to `true`.
-- `fromPlugin` `{String}` Name of the plugin the asset is from.
+- `fromPlugin` `{String}` Name of the plugin from which the asset originated.
 
 The assets should be static content that can be natively handled by a browser (html, css, js, image, video, etc). Each asset will be placed into a private directory specific to the plugin.
 
