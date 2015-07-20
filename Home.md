@@ -145,15 +145,15 @@ toga
 ### AST
 
 - Root
-  - `type` _`String`_ - Always "Documentation".
+  - `type` _`String`_ - Always `"Documentation"`.
   - `body` _`Array.<CommentBlock>`_
 - CommentBlock
-  - `type` _`String`_ - Always "CommentBlock".
+  - `type` _`String`_ - Always `"CommentBlock"`.
   - `description` _`String`_
-  - `tags` _`Array.<Tag>`_
+  - `tags` _`Array.<CommentBlockTag>`_
   - `trailingCode` _`String`_
 - CommentBlockTag
-  - `type` _`String`_ - Always "CommentBlockTag".
+  - `type` _`String`_ - Always `"CommentBlockTag"`.
   - `tag` _`String`_
   - `kind` _`String`_
   - `name` _`String`_
