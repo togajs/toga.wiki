@@ -31,12 +31,13 @@ Options:
 ```js
 var toga = require('toga'); // Loads toga.
 
-toga.src(files);        // Just `require('vinyl-fs').src`.
-toga.dest(directory);   // Just `require('vinyl-fs').dest`.
+toga.src(files);         // Just `require('vinyl-fs').src`.
+toga.dest(directory);    // Just `require('vinyl-fs').dest`.
+toga.symlink(directory); // Just `require('vinyl-fs').symlink`.
 
-toga.add(...streams);   // Turns streams into tributaries of another.
-toga.map(callback);     // Turns a map function into a transform stream.
-toga.merge(...streams); // Turns multiple readable streams into one.
+toga.add(...streams);    // Turns streams into tributaries of another.
+toga.map(callback);      // Turns a map function into a transform stream.
+toga.merge(...streams);  // Turns multiple readable streams into one.
 ```
 
 ### Plugin API Convention
@@ -125,7 +126,40 @@ var toga = require('toga'),
         .pipe(pod.formatter());
 
 toga
-    .join(manual, client, server)
+    .merge(manual, client, server)
+    .pipe(pura.compiler())
+    .pipe(toga.dest(config.dest));
+```
+
+```js
+import toga from 'toga';
+import css from 'toga-css';
+import js from 'toga-js';
+import perl from 'toga-perl';
+import md from 'toga-markdown';
+import sample from 'toga-sample';
+import pod from 'toga-pod';
+import pura from 'toga-pura';
+
+const manual = toga
+    .src('./src/assets/**/*.md')
+    .pipe(md.parser())
+    .pipe(md.formatter());
+
+const client = toga
+    .src('./src/assets/**/*.{css,js}')
+    .pipe(css.parser())
+    .pipe(js.parser())
+    .pipe(sample.formatter())
+    .pipe(md.formatter());
+
+const server = toga
+    .src('./lib/**/*.{pl,pm}')
+    .pipe(perl.parser())
+    .pipe(pod.formatter());
+
+toga
+    .merge(manual, client, server)
     .pipe(pura.compiler())
     .pipe(toga.dest(config.dest));
 ```
