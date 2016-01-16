@@ -161,7 +161,33 @@ const server = toga
 toga
     .merge(manual, client, server)
     .pipe(pura.compiler())
-    .pipe(toga.dest(config.dest));
+    .pipe(toga.dest('./web/docs'));
+```
+
+```js
+import toga from 'toga';
+
+const manual = toga
+    .src('./src/assets/**/*.md')
+    .parse('markdown')
+    .format('markdown');
+
+const client = toga
+    .src('./src/assets/**/*.{css,js}')
+    .parse('css')
+    .parse('js')
+    .format('sample')
+    .format('markdown');
+
+const server = toga
+    .src('./lib/**/*.{pl,pm}')
+    .parse('perl')
+    .format('pod');
+
+toga
+    .merge(manual, client, server)
+    .compile('pura')
+    .dest('./web/docs');
 ```
 
 ## Specs
