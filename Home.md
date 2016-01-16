@@ -132,14 +132,14 @@ toga
 ```
 
 ```js
-import toga   from 'toga';
-import css    from 'toga-css';
-import js     from 'toga-js';
-import perl   from 'toga-perl';
-import md     from 'toga-markdown';
+import toga from 'toga';
+import css from 'toga-css';
+import js from 'toga-js';
+import perl from 'toga-perl';
+import md from 'toga-markdown';
 import sample from 'toga-sample';
-import pod    from 'toga-pod';
-import pura   from 'toga-pura';
+import pod from 'toga-pod';
+import pura from 'toga-pura';
 
 const manual = toga
     .src('./src/assets/**/*.md')
